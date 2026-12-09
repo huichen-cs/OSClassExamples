@@ -24,3 +24,13 @@ sudo time cgexec -g memory:cisc3320arrayfilldemo ./arrayfillerbycolumn
    page faults statistics. Alternatively, you can simply use `ps -o
 min_flt,maj_flt PID` where `PID` is the process id of the
    `./arrayfillerbycolumn`.
+
+## Replication and Variance
+
+To ensure your observation is replicable and observe variance in 
+experiment data, you may
+
+1. repeat the experiment multiple times, and compute average and standard
+   deviation.
+1. for convenience, you may use `/usr/bin/time -f "%e"` to report real time
+   in seconds. 

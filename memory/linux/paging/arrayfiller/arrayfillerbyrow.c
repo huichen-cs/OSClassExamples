@@ -18,16 +18,20 @@
 static void print_page_fault_stat(int pid);
 
 int main(int argc, char *argv[]) {
-  int nrows = PAGE_SIZE / sizeof(int), ncols = PAGE_SIZE / sizeof(int);
+  int pagesize = sysconf(_SC_PAGESIZE);
+  int nrows = pagesize / sizeof(int), ncols = pagesize / sizeof(int);
+  int size;
   int *array;
 
   printf("this process: pid = %d\n", getpid());
   printf("array size: nrows = %d ncols = %d\n", nrows, ncols);
-  array = (int *)malloc(nrows * ncols * sizeof(int));
+  size = nrows * ncols * sizeof(int);
+  array = (int *)malloc(size);
   if (NULL == array) {
     perror("malloc");
     exit(EXIT_FAILURE);
   }
+  printf("allocated: %d bytes or %d pages\n", size, size/pagesize);
 
   for (int i = 0; i < nrows; i++) {
     for (int j = 0; j < ncols; j++) {
